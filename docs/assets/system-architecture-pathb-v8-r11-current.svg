@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="760" viewBox="0 0 1320 760">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#333" />
+    </marker>
+    <style>
+      .title{font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:700;fill:#17202a}
+      .sub{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#34495e}
+      .box{fill:#f8fbff;stroke:#1f618d;stroke-width:2;rx:14;ry:14}
+      .box2{fill:#fffaf2;stroke:#b9770e;stroke-width:2;rx:14;ry:14}
+      .box3{fill:#f4fff7;stroke:#196f3d;stroke-width:2;rx:14;ry:14}
+      .box4{fill:#fff5f5;stroke:#922b21;stroke-width:2;rx:14;ry:14}
+      .txt{font-family:Arial,Helvetica,sans-serif;font-size:16px;fill:#17202a}
+      .small{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#34495e}
+      .mono{font-family:Consolas,Monaco,monospace;font-size:13px;fill:#1b2631}
+      .arrow{stroke:#333;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#777;stroke-width:2;stroke-dasharray:8 6;fill:none;marker-end:url(#arrow)}
+      .lane{fill:#eef8f0;stroke:#27ae60;stroke-width:2;rx:18;ry:18}
+    </style>
+  </defs>
+
+  <rect width="1320" height="760" fill="#ffffff"/>
+  <text x="40" y="46" class="title">Path-B v8.0-beta1-r11 — Suricata-authoritative FlowBus IPS</text>
+  <text x="40" y="72" class="sub">Aktiver Pfad: Squid SSL-Bump → ICAP REQMOD/RESPMOD → FlowBus → Suricata AF_PACKET IPS → EVE/fast.log → ICAP allow/block</text>
+
+  <rect x="40" y="110" width="210" height="115" class="box"/>
+  <text x="60" y="145" class="txt">Windows Client</text>
+  <text x="60" y="171" class="small">192.168.0.233</text>
+  <text x="60" y="197" class="mono">Proxy: 192.168.0.232:3128</text>
+
+  <rect x="330" y="95" width="260" height="145" class="box2"/>
+  <text x="350" y="132" class="txt">Proxy VM / Squid</text>
+  <text x="350" y="158" class="small">192.168.0.232</text>
+  <text x="350" y="184" class="mono">3128 explicit SSL-Bump</text>
+  <text x="350" y="206" class="mono">3129 intercept SSL-Bump</text>
+  <text x="350" y="226" class="mono">REQMOD + RESPMOD</text>
+
+  <rect x="690" y="95" width="310" height="145" class="box3"/>
+  <text x="710" y="132" class="txt">ICAP/Suricata VM</text>
+  <text x="710" y="158" class="small">192.168.0.236</text>
+  <text x="710" y="184" class="mono">ICAP 1345 / health 2345</text>
+  <text x="710" y="206" class="mono">icap-suricata-server</text>
+  <text x="710" y="226" class="mono">FlowBus Orchestrator</text>
+
+  <rect x="1080" y="110" width="230" height="115" class="box"/>
+  <text x="1100" y="145" class="txt">Internet / Origin</text>
+  <text x="1100" y="171" class="small">HTTPS Ziele</text>
+  <text x="1100" y="197" class="mono">Google, Heise, EICAR ...</text>
+
+  <path d="M250 168 L330 168" class="arrow"/>
+  <path d="M590 168 L690 168" class="arrow"/>
+  <path d="M1000 168 L1080 168" class="arrow"/>
+  <text x="263" y="155" class="small">HTTP Proxy / CONNECT</text>
+  <text x="606" y="155" class="small">ICAP Klartext</text>
+  <text x="1015" y="155" class="small">Upstream HTTPS</text>
+
+  <rect x="95" y="320" width="1130" height="340" class="lane"/>
+  <text x="120" y="352" class="txt">FlowBus Live Analysepfad auf der ICAP/Suricata-VM</text>
+  <text x="120" y="377" class="small">Der reale Client-Traffic wird von Squid per ICAP geliefert. Path-B erzeugt daraus synthetische TCP/HTTP-Flows für Suricata.</text>
+
+  <rect x="130" y="420" width="205" height="105" class="box"/>
+  <text x="150" y="454" class="txt">pbfb-client</text>
+  <text x="150" y="480" class="mono">namespace</text>
+  <text x="150" y="502" class="mono">pbfb_a0</text>
+
+  <rect x="420" y="420" width="205" height="105" class="box4"/>
+  <text x="440" y="454" class="txt">pbfb_suri_a</text>
+  <text x="440" y="480" class="mono">host iface</text>
+  <text x="440" y="502" class="mono">AF_PACKET input</text>
+
+  <rect x="710" y="395" width="230" height="155" class="box4"/>
+  <text x="730" y="430" class="txt">Suricata 8 IPS</text>
+  <text x="730" y="456" class="mono">copy-mode: ips</text>
+  <text x="730" y="478" class="mono">drop rules active</text>
+  <text x="730" y="500" class="mono">EVE + fast.log</text>
+  <text x="730" y="522" class="mono">rules_failed=0</text>
+
+  <rect x="1025" y="420" width="205" height="105" class="box4"/>
+  <text x="1045" y="454" class="txt">pbfb_suri_b</text>
+  <text x="1045" y="480" class="mono">host iface</text>
+  <text x="1045" y="502" class="mono">AF_PACKET output</text>
+
+  <rect x="1025" y="565" width="205" height="75" class="box"/>
+  <text x="1045" y="600" class="txt">pbfb-server</text>
+  <text x="1045" y="624" class="mono">namespace pbfb_b0</text>
+
+  <path d="M335 472 L420 472" class="arrow"/>
+  <path d="M625 472 L710 472" class="arrow"/>
+  <path d="M940 472 L1025 472" class="arrow"/>
+  <path d="M1127 525 L1127 565" class="arrow"/>
+
+  <path d="M825 395 C825 315 845 280 845 240" class="dash"/>
+  <text x="850" y="324" class="small">EVE/fast.log Korrelation</text>
+
+  <rect x="420" y="590" width="450" height="88" class="box3"/>
+  <text x="440" y="623" class="txt">ICAP Verdict</text>
+  <text x="440" y="648" class="mono">Suricata Drop/Policy Event → HTTP 403 block</text>
+  <text x="440" y="668" class="mono">kein Blockevent → ICAP 204 allow</text>
+
+  <path d="M690 240 C620 320 610 500 645 590" class="dash"/>
+</svg>

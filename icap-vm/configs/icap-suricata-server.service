@@ -1,0 +1,29 @@
+[Unit]
+Description=Path-B v8.0 ICAP FlowBus Orchestrator
+After=network-online.target icap-suricata-engine.service
+Wants=network-online.target icap-suricata-engine.service
+
+[Service]
+Type=simple
+User=icap-suricata
+Group=icap-suricata
+SupplementaryGroups=suricata
+UMask=0007
+EnvironmentFile=/etc/icap-suricata/icap-server.env
+WorkingDirectory=/usr/local/lib/icap-suricata
+ExecStartPre=+/bin/mkdir -p /var/log/icap-suricata /var/log/suricata-icap
+ExecStartPre=+/bin/chown -R icap-suricata:icap-suricata /var/log/icap-suricata
+ExecStart=/usr/bin/python3 /usr/local/lib/icap-suricata/icap_suricata_server.py
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/log/icap-suricata /var/log/suricata-icap
+CapabilityBoundingSet=CAP_NET_RAW CAP_SYS_ADMIN
+AmbientCapabilities=CAP_NET_RAW CAP_SYS_ADMIN
+
+[Install]
+WantedBy=multi-user.target

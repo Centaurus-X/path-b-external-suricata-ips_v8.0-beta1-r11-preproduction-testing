@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#1a365d"/></marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .lane { fill: #ffffff; stroke: #cbd5e0; stroke-width: 2; rx: 12; }
+      .step { fill: #edf2f7; stroke: #2c5282; stroke-width: 2; rx: 12; }
+      .good { fill: #f0fff4; stroke: #2f855a; stroke-width: 2; rx: 12; }
+      .warn { fill: #fffaf0; stroke: #b7791f; stroke-width: 2; rx: 12; }
+      .title { font: 700 26px Arial, sans-serif; fill: #102a43; }
+      .h { font: 700 18px Arial, sans-serif; fill: #102a43; }
+      .t { font: 14px Arial, sans-serif; fill: #243b53; }
+      .small { font: 12px Arial, sans-serif; fill: #334e68; }
+      .arrow { stroke: #1a365d; stroke-width: 2.3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="900"/>
+  <text class="title" x="48" y="54">Path-B v8.0-beta1-r11 — Installation, Test und Runtime-Workflow</text>
+
+  <rect class="lane" x="50" y="100" width="1320" height="170"/>
+  <text class="h" x="76" y="132">Installation</text>
+  <rect class="step" x="80" y="160" width="190" height="70"/><text class="t" x="100" y="190">1. ZIP entpacken</text><text class="small" x="100" y="212">beide VMs</text>
+  <rect class="step" x="310" y="160" width="190" height="70"/><text class="t" x="330" y="190">2. init-config</text><text class="small" x="330" y="212">echte LAN-IPs</text>
+  <rect class="step" x="540" y="160" width="190" height="70"/><text class="t" x="560" y="190">3. ICAP installieren</text><text class="small" x="560" y="212">Suricata 8 + FlowBus</text>
+  <rect class="step" x="770" y="160" width="190" height="70"/><text class="t" x="790" y="190">4. Proxy installieren</text><text class="small" x="790" y="212">Squid SSL-Bump</text>
+  <rect class="step" x="1000" y="160" width="260" height="70"/><text class="t" x="1020" y="190">5. Windows-Kit</text><text class="small" x="1020" y="212">CA importieren + Proxy setzen</text>
+  <path class="arrow" d="M270 195 H310"/><path class="arrow" d="M500 195 H540"/><path class="arrow" d="M730 195 H770"/><path class="arrow" d="M960 195 H1000"/>
+
+  <rect class="lane" x="50" y="315" width="1320" height="210"/>
+  <text class="h" x="76" y="348">Runtime</text>
+  <rect class="step" x="80" y="385" width="170" height="80"/><text class="t" x="100" y="415">Client Request</text><text class="small" x="100" y="438">Browser / curl</text>
+  <rect class="step" x="300" y="385" width="190" height="80"/><text class="t" x="320" y="415">Squid SSL-Bump</text><text class="small" x="320" y="438">Klartext für ICAP</text>
+  <rect class="step" x="540" y="385" width="190" height="80"/><text class="t" x="560" y="415">REQMOD/RESPMOD</text><text class="small" x="560" y="438">ICAP 1345</text>
+  <rect class="step" x="780" y="385" width="190" height="80"/><text class="t" x="800" y="415">FlowBus TX</text><text class="small" x="800" y="438">netns-endpoint</text>
+  <rect class="step" x="1020" y="385" width="190" height="80"/><text class="t" x="1040" y="415">Suricata IPS</text><text class="small" x="1040" y="438">AF_PACKET drop</text>
+  <path class="arrow" d="M250 425 H300"/><path class="arrow" d="M490 425 H540"/><path class="arrow" d="M730 425 H780"/><path class="arrow" d="M970 425 H1020"/>
+
+  <rect class="lane" x="50" y="570" width="1320" height="230"/>
+  <text class="h" x="76" y="603">Entscheidung und Tests</text>
+  <rect class="good" x="80" y="635" width="220" height="90"/><text class="t" x="100" y="665">Suricata Drop/Event</text><text class="small" x="100" y="688">Policy-Metadata block</text><text class="small" x="100" y="708">ICAP 403</text>
+  <rect class="good" x="350" y="635" width="220" height="90"/><text class="t" x="370" y="665">Clean Traffic</text><text class="small" x="370" y="688">kein Blockevent</text><text class="small" x="370" y="708">allow</text>
+  <rect class="warn" x="620" y="635" width="260" height="90"/><text class="t" x="640" y="665">No-Egress</text><text class="small" x="640" y="688">Telemetrie</text><text class="small" x="640" y="708">kein alleiniger Blockgrund</text>
+  <rect class="good" x="930" y="635" width="290" height="90"/><text class="t" x="950" y="665">Validierung</text><text class="small" x="950" y="688">Proxy PASS=25 WARN=1 FAIL=0</text><text class="small" x="950" y="708">EICAR 5/5 blocked</text>
+
+  <text class="small" x="48" y="850">r11 bestätigt: normale Webseiten schnell, EICAR im Firefox und per PowerShell geblockt, Suricata rules_failed=0.</text>
+</svg>

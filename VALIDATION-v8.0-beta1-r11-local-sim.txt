@@ -1,0 +1,35 @@
+Path-B v8.0-beta1-r11 local validation
+=======================================
+
+Scope
+-----
+Local archive, shell syntax, Python compile and simulated FlowBus/Suricata-native logic.
+This environment cannot execute the real AF_PACKET/netns/systemd live path.
+
+Checks
+------
+PASS bash -n scripts/*.sh icap-vm/scripts/*.sh proxy-vm/scripts/*.sh tests/*.sh
+PASS python3 -m compileall -q icap-vm/src tests
+PASS tests/run-all-tests.sh --local-sim
+PASS simulate-v8-suricata-native direct_sid=9100605 browser_sid=9100606 body_sid=9100600 filename_sid=9100607 clean=allow
+PASS simulate-v8-flowbus clean/eicar
+PASS simulate-v8-event-index
+PASS simulate-v8-performance
+PASS no Python decorators in active source
+PASS no Python lambda usage in active source/tests
+PASS local ICAP EICAR heuristics remain absent from active enforcement
+PASS Suricata-native rules include 9100606 and 9100607
+
+Key simulated result
+--------------------
+flowbus-sim-clean: 320 requests, p95 ≈ 0.187 ms, blocked=0
+flowbus-sim-eicar: 64 requests, p95 ≈ 0.226 ms, blocked=64
+suricata-native-sim: direct_sid=9100605, browser_sid=9100606, body_sid=9100600, filename_sid=9100607, clean=allow
+
+Expected live test result
+-------------------------
+Normal web pages: allowed.
+Direct EICAR URLs: blocked.
+Browser URL https://www.eicar.org/download/308-b/?tmstv=1778950314: blocked.
+Suricata rules_failed: 0.
+ICAP OPTIONS: 200 OK.

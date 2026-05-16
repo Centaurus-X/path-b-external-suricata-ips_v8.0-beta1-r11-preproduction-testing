@@ -1,0 +1,13 @@
+Sat May 16 00:47:00 UTC 2026
+PASS_python_compileall
+PASS_bash_syntax
+PASS preview_cutoff bytes=33045
+PASS reqmod_static_bypass reason=static-asset-bypass
+PASS response_policy reason=small-download-scan
+PASS flowbus_large_response packets=758 wire_bytes=1089651
+PASS eve_event_index matched_sid=9100600 buffered=1
+PASS flowbus_packet_model packets=9 payload_bytes=230 wire_bytes=716
+PASS orchestrator_verdicts clean=allow block=block monitor=allow
+RESULT backend=flowbus-sim-clean requests=320 workers=32 elapsed_s=0.0800 throughput_rps=3999.2 p50_ms=0.149 p95_ms=0.259 p99_ms=0.300 max_ms=0.321 blocked=0
+RESULT backend=flowbus-sim-eicar requests=64 workers=8 elapsed_s=0.0160 throughput_rps=3987.8 p50_ms=0.154 p95_ms=0.275 p99_ms=0.293 max_ms=0.294 blocked=64
+PASS v8_flowbus_sim throughput_rps=3999.2 p95_ms=0.259

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="700" viewBox="0 0 1320 700">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2c3e50" />
+    </marker>
+    <style>
+      .title{font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:700;fill:#17202a}
+      .box{fill:#f9fbfd;stroke:#2471a3;stroke-width:2;rx:14;ry:14}
+      .ok{fill:#f4fff7;stroke:#1e8449;stroke-width:2;rx:14;ry:14}
+      .warn{fill:#fffaf2;stroke:#b9770e;stroke-width:2;rx:14;ry:14}
+      .txt{font-family:Arial,Helvetica,sans-serif;font-size:16px;fill:#17202a;font-weight:700}
+      .small{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#34495e}
+      .mono{font-family:Consolas,Monaco,monospace;font-size:12px;fill:#1b2631}
+      .arrow{stroke:#2c3e50;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1320" height="700" fill="#ffffff"/>
+  <text x="40" y="48" class="title">Path-B v8.0-beta1-r11 — Installations- und Testworkflow</text>
+
+  <rect x="55" y="100" width="235" height="120" class="box"/>
+  <text x="75" y="130" class="txt">1. Archiv entpacken</text>
+  <text x="75" y="157" class="mono">unzip -o ...r11.zip</text>
+  <text x="75" y="180" class="small">auf ICAP-VM und Proxy-VM</text>
+
+  <rect x="345" y="100" width="255" height="120" class="box"/>
+  <text x="365" y="130" class="txt">2. deployment.env</text>
+  <text x="365" y="157" class="mono">scripts/init-config.sh</text>
+  <text x="365" y="180" class="small">192.168.0.232 / .236 / .233</text>
+
+  <rect x="655" y="100" width="275" height="120" class="box"/>
+  <text x="675" y="130" class="txt">3. ICAP/Suricata</text>
+  <text x="675" y="157" class="mono">install.sh --role icap</text>
+  <text x="675" y="180" class="small">OISF Suricata 8 + FlowBus Lab</text>
+
+  <rect x="985" y="100" width="255" height="120" class="box"/>
+  <text x="1005" y="130" class="txt">4. Proxy/Squid</text>
+  <text x="1005" y="157" class="mono">install.sh --role proxy</text>
+  <text x="1005" y="180" class="small">SSL-Bump + ICAP chains</text>
+
+  <path d="M290 160 L345 160" class="arrow"/>
+  <path d="M600 160 L655 160" class="arrow"/>
+  <path d="M930 160 L985 160" class="arrow"/>
+
+  <rect x="55" y="290" width="260" height="120" class="ok"/>
+  <text x="75" y="320" class="txt">5. ICAP Verify</text>
+  <text x="75" y="347" class="mono">verify.sh --role icap</text>
+  <text x="75" y="370" class="small">rules_failed=0, ICAP OPTIONS OK</text>
+
+  <rect x="370" y="290" width="260" height="120" class="ok"/>
+  <text x="390" y="320" class="txt">6. Proxy Verify</text>
+  <text x="390" y="347" class="mono">verify.sh --role proxy</text>
+  <text x="390" y="370" class="small">PASS=25 WARN=1 FAIL=0</text>
+
+  <rect x="685" y="290" width="260" height="120" class="ok"/>
+  <text x="705" y="320" class="txt">7. Windows Kit</text>
+  <text x="705" y="347" class="mono">Install-PathB-CA.ps1</text>
+  <text x="705" y="370" class="mono">Set-PathB-SystemProxy.ps1</text>
+
+  <rect x="1000" y="290" width="260" height="120" class="ok"/>
+  <text x="1020" y="320" class="txt">8. EICAR Tests</text>
+  <text x="1020" y="347" class="mono">Test-PathB-EICAR.ps1</text>
+  <text x="1020" y="370" class="small">5/5 PASS blocked</text>
+
+  <path d="M315 350 L370 350" class="arrow"/>
+  <path d="M630 350 L685 350" class="arrow"/>
+  <path d="M945 350 L1000 350" class="arrow"/>
+
+  <rect x="180" y="500" width="360" height="115" class="warn"/>
+  <text x="200" y="530" class="txt">Betrieb</text>
+  <text x="200" y="557" class="mono">journalctl -u icap-suricata-server</text>
+  <text x="200" y="580" class="mono">tail -F eve.json fast.log server.log</text>
+
+  <rect x="660" y="500" width="360" height="115" class="warn"/>
+  <text x="680" y="530" class="txt">Rollback / Cleanup</text>
+  <text x="680" y="557" class="mono">install.sh --clean-install</text>
+  <text x="680" y="580" class="mono">purge-pathb-runtime.sh</text>
+
+  <path d="M1130 410 C1130 455 1000 485 840 500" class="arrow"/>
+  <path d="M1130 410 C1130 455 620 480 360 500" class="arrow"/>
+</svg>

@@ -1,0 +1,26 @@
+Path-B v8.0-beta1-r6 validation
+
+Executed:
+  bash -n scripts/*.sh icap-vm/scripts/*.sh proxy-vm/scripts/*.sh tests/*.sh
+  python3 -m compileall -q icap-vm/src tests
+  tests/simulate-v8-local-prefilter.py
+  tests/simulate-v8-flowbus.py
+  tests/simulate-v8-event-index.py
+  tests/simulate-v8-performance.py
+
+Results:
+PASS shell syntax
+PASS python compileall
+PASS local-prefilter direct=http-response stored=http-response deflated=zip-member nested=zip-member-depth-1
+PASS flowbus_packet_model packets=9 payload_bytes=230 wire_bytes=716
+PASS orchestrator_verdicts clean=allow block=block monitor=allow
+RESULT backend=flowbus-sim-clean requests=320 workers=32 elapsed_s=0.1195 throughput_rps=2678.2 p50_ms=0.211 p95_ms=0.352 p99_ms=0.425 max_ms=0.571 blocked=0
+RESULT backend=flowbus-sim-eicar requests=64 workers=8 elapsed_s=0.0289 throughput_rps=2217.6 p50_ms=0.249 p95_ms=0.392 p99_ms=0.468 max_ms=2.035 blocked=64
+PASS v8_flowbus_sim throughput_rps=2678.2 p95_ms=0.352
+PASS eve_event_index matched_sid=9100600 buffered=1
+PASS preview_cutoff bytes=33045
+PASS reqmod_static_bypass reason=static-asset-bypass
+PASS response_policy reason=small-download-scan
+PASS flowbus_large_response packets=758 wire_bytes=1089651
+PASS forbidden Python decorator patterns absent
+PASS lambda absent in Python source/tests

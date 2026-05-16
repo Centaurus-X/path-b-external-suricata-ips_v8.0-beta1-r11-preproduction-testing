@@ -1,0 +1,39 @@
+# Generated runtime configuration
+deployment.env
+deploy.env
+*.env.local
+
+# Generated certificates and private keys
+*.key
+*.pem
+*.csr
+*.crt
+!certs/**/.gitkeep
+!docs/assets/*.svg
+!docs/assets/*.png
+
+# Runtime logs and captures
+*.log
+*.pcap
+*.pcapng
+*.eve.json
+/logs/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archives generated during release packaging
+*.zip
+*.tar
+*.tar.gz
+*.sha256
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,36 @@
+Path-B v8.0-beta1-r3 Validation
+==============================
+
+Local validation scope:
+- Python syntax checks
+- Bash syntax checks
+- FlowBus packet-model simulation
+- Orchestrator verdict simulation
+- Event-driven EVE index simulation
+- Preview, response policy and static bypass checks
+- Local simulated latency/throughput measurement
+
+Local commands:
+  python3 -m compileall -q icap-vm/src tests
+  bash -n scripts/*.sh icap-vm/scripts/*.sh proxy-vm/scripts/*.sh tests/*.sh
+  ANALYSIS_BACKEND=flowbus-sim python3 tests/simulate-v8-performance.py
+  ANALYSIS_BACKEND=flowbus-sim python3 tests/simulate-v8-event-index.py
+  ANALYSIS_BACKEND=flowbus-sim python3 tests/simulate-v8-flowbus.py
+
+Expected local result:
+  PASS preview_cutoff
+  PASS reqmod_static_bypass
+  PASS response_policy
+  PASS flowbus_large_response
+  PASS eve_event_index
+  PASS flowbus_packet_model
+  PASS orchestrator_verdicts
+  PASS v8_flowbus_sim
+
+Live validation still required:
+- privileged Linux host or VM
+- Suricata installed
+- AF_PACKET permissions
+- FlowBus veth lab topology
+- EVE events from real Suricata
+- optional egress proof

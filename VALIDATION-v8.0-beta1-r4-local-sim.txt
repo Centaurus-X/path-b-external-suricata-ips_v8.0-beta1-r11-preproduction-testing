@@ -1,0 +1,61 @@
+Path-B v8.0-beta1-r4 validation
+Sat May 16 04:34:31 UTC 2026
+
+== Required files ==
+OK README.md
+OK QUICKSTART-v8.0-beta1-r4.md
+OK RELEASE_NOTES-v8.0-beta1-r4.md
+OK scripts/install.sh
+OK scripts/init-config.sh
+OK scripts/verify.sh
+OK scripts/purge-pathb-runtime.sh
+OK scripts/repair-suricata-packages.sh
+OK scripts/diagnose-v8-host.sh
+OK icap-vm/scripts/install-icap-suricata.sh
+OK icap-vm/scripts/setup-flowbus-lab.sh
+OK icap-vm/scripts/verify-icap-suricata.sh
+OK icap-vm/configs/icap-suricata-engine.service
+OK icap-vm/configs/icap-suricata-server.service
+OK icap-vm/configs/suricata-icap.yaml
+OK icap-vm/rules/icap-cleartext.rules
+OK icap-vm/src/icap_suricata_server.py
+OK icap-vm/src/flowbus_orchestrator.py
+OK icap-vm/src/flowbus_live.py
+OK proxy-vm/scripts/install-proxy-vm.sh
+OK proxy-vm/scripts/verify-proxy-vm.sh
+OK docs/V8_BETA1_R4_FIXES.md
+OK tests/run-all-tests.sh
+OK tests/simulate-v8-flowbus.py
+
+== Removed legacy file-PCAP active runtime files ==
+OK absent icap-vm/src/pcap_builder.py
+OK absent icap-vm/src/suricata_client.py
+OK absent icap-vm/src/suricata_engine_pool.py
+
+== Shell syntax ==
+PASS bash -n all shell scripts
+
+== Python compile ==
+PASS python3 -m compileall
+
+== Local FlowBus simulation ==
+PASS preview_cutoff bytes=33045
+PASS reqmod_static_bypass reason=static-asset-bypass
+PASS response_policy reason=small-download-scan
+PASS flowbus_large_response packets=758 wire_bytes=1089651
+PASS eve_event_index matched_sid=9100600 buffered=1
+PASS flowbus_packet_model packets=9 payload_bytes=230 wire_bytes=716
+PASS orchestrator_verdicts clean=allow block=block monitor=allow
+RESULT backend=flowbus-sim-clean requests=320 workers=32 elapsed_s=0.0605 throughput_rps=5291.9 p50_ms=0.114 p95_ms=0.199 p99_ms=0.250 max_ms=0.278 blocked=0
+RESULT backend=flowbus-sim-eicar requests=64 workers=8 elapsed_s=0.0119 throughput_rps=5374.4 p50_ms=0.115 p95_ms=0.192 p99_ms=0.202 max_ms=0.248 blocked=64
+PASS v8_flowbus_sim throughput_rps=5291.9 p95_ms=0.199
+
+== Static source checks ==
+PASS no Python decorators in source
+
+== Archive extraction validation ==
+PASS unzip -t final archive
+PASS unpacked final archive required-file checks
+PASS unpacked final archive bash syntax
+PASS unpacked final archive python compile
+PASS unpacked final archive FlowBus local simulation

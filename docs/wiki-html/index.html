@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Path-B v8.0-beta1-r11 Installation Wiki</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #ffffff;
+      --muted: #64748b;
+      --text: #0f172a;
+      --accent: #0ea5e9;
+      --accent2: #22c55e;
+      --danger: #b91c1c;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Segoe UI, Roboto, Arial, sans-serif; background: #f8fafc; color: var(--text); line-height: 1.55; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0369a1 100%); color: white; padding: 48px 28px; }
+    header h1 { margin: 0 0 12px 0; font-size: 34px; }
+    header p { margin: 0; max-width: 980px; color: #dbeafe; font-size: 17px; }
+    nav { background: #020617; color: white; padding: 12px 28px; position: sticky; top: 0; z-index: 4; }
+    nav a { color: #e0f2fe; margin-right: 20px; text-decoration: none; font-weight: 600; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    section { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 0 0 24px 0; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); }
+    h2 { margin-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    h3 { margin-top: 22px; }
+    code, pre { font-family: Consolas, Monaco, Liberation Mono, monospace; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px; overflow: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .box { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #f8fafc; }
+    .ok { color: #15803d; font-weight: 700; }
+    .warn { color: #a16207; font-weight: 700; }
+    .danger { color: var(--danger); font-weight: 700; }
+    img { max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    footer { color: #64748b; padding: 28px; text-align: center; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Path-B v8.0-beta1-r11 Installation Wiki</h1>
+  <p>Suricata-authoritative ICAP-to-AF_PACKET FlowBus IPS preproduction-testing package for Squid SSL-Bump cleartext analysis and deterministic proxy allow/block decisions.</p>
+</header>
+<nav>
+  <a href="#architecture">Architecture</a>
+  <a href="#install">Install</a>
+  <a href="#client">Windows Client</a>
+  <a href="#test">Testing</a>
+  <a href="#logs">Logs</a>
+</nav>
+<main>
+  <section id="architecture">
+    <h2>1. Architecture</h2>
+    <p>The active r11 path is Suricata-native. Squid sends cleartext HTTP transactions to the ICAP orchestrator. Path-B emits synthetic endpoint flows through FlowBus. Suricata 8 AF_PACKET IPS analyzes and drops matching traffic. Path-B correlates the Suricata event and returns an ICAP block response to Squid.</p>
+    <img src="../assets/system-architecture-pathb-v8-r11-current.svg" alt="Path-B architecture">
+    <div class="grid">
+      <div class="box"><span class="ok">REQMOD</span><br>Client request analysis before upstream fetch.</div>
+      <div class="box"><span class="ok">RESPMOD</span><br>Server response analysis before delivery to the client.</div>
+      <div class="box"><span class="ok">FlowBus</span><br>Endpoint namespace injection into Suricata AF_PACKET IPS.</div>
+      <div class="box"><span class="ok">EVE correlation</span><br>Drop/policy events are mapped to ICAP decisions.</div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>2. Installation on external systems</h2>
+    <h3>ICAP/Suricata VM</h3>
+    <pre>bash scripts/init-config.sh \
+  --proxy-ip 192.168.0.232 \
+  --icap-ip 192.168.0.236 \
+  --gateway-ip 192.168.0.12 \
+  --client-ip 192.168.0.233 \
+  --net-cidr 192.168.0.0/24 \
+  --interface ens18 \
+  --force
+
+sudo bash scripts/install.sh \
+  --role icap \
+  --config deployment.env \
+  --install-suricata-repo \
+  --setup-flowbus-lab
+
+sudo bash scripts/verify.sh \
+  --role icap \
+  --config /etc/icap-suricata/icap-server.env</pre>
+    <h3>Proxy VM</h3>
+    <pre>bash scripts/init-config.sh \
+  --proxy-ip 192.168.0.232 \
+  --icap-ip 192.168.0.236 \
+  --gateway-ip 192.168.0.12 \
+  --client-ip 192.168.0.233 \
+  --net-cidr 192.168.0.0/24 \
+  --interface ens18 \
+  --force
+
+sudo bash scripts/install.sh \
+  --role proxy \
+  --config deployment.env
+
+sudo bash scripts/verify.sh \
+  --role proxy \
+  --config deployment.env \
+  --curl-test</pre>
+  </section>
+
+  <section id="client">
+    <h2>3. Windows Client</h2>
+    <pre>.\Install-PathB-CA.ps1
+.\Set-PathB-SystemProxy.ps1
+.\Test-PathB-Proxy.ps1
+.\Test-PathB-EICAR.ps1</pre>
+    <p>Expected result: <span class="ok">EICAR 5/5 PASS blocked</span>, HTTP baseline 200 OK, HTTPS SSL-Bump trust test 200 OK.</p>
+  </section>
+
+  <section id="test">
+    <h2>4. Test commands</h2>
+    <h3>ICAP OPTIONS</h3>
+    <pre>printf 'OPTIONS icap://192.168.0.236:1345/reqmod ICAP/1.0\r\nHost: 192.168.0.236\r\nEncapsulated: null-body=0\r\n\r\n' | nc -w 3 192.168.0.236 1345</pre>
+    <h3>EICAR curl tests</h3>
+    <pre>curl -vk -x http://192.168.0.232:3128 https://secure.eicar.org/eicar.com -D - -o /tmp/eicar.com
+curl -vk -x http://192.168.0.232:3128 https://secure.eicar.org/eicar.com.txt -D - -o /tmp/eicar.com.txt
+curl -vk -x http://192.168.0.232:3128 https://secure.eicar.org/eicar_com.zip -D - -o /tmp/eicar_com.zip
+curl -vk -x http://192.168.0.232:3128 https://secure.eicar.org/eicar_com2.zip -D - -o /tmp/eicar_com2.zip
+curl -vk -x http://192.168.0.232:3128 'https://www.eicar.org/download/308-b/?tmstv=1778950314' -D - -o /tmp/eicar_308b.zip</pre>
+    <img src="../assets/EICAR-TEST-FireFox.png" alt="Firefox EICAR test">
+  </section>
+
+  <section id="logs">
+    <h2>5. Logs and diagnostics</h2>
+    <pre>sudo systemctl status icap-suricata-engine icap-suricata-server --no-pager -l
+sudo journalctl -u icap-suricata-server -S "30 minutes ago" --no-pager -l
+sudo journalctl -u icap-suricata-engine -S "30 minutes ago" --no-pager -l
+sudo tail -n 200 /var/log/suricata-icap/eve.json
+sudo tail -n 200 /var/log/suricata-icap/fast.log
+sudo tail -n 200 /var/log/squid/cache.log
+sudo tail -n 200 /var/log/squid/access.log</pre>
+  </section>
+</main>
+<footer>Path-B v8.0-beta1-r11-preproduction-testing · Suricata-authoritative FlowBus ICAP IPS lab package</footer>
+</body>
+</html>

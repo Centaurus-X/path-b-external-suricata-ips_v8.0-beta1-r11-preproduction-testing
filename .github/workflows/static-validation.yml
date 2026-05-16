@@ -1,0 +1,27 @@
+name: static-validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Shell syntax
+        shell: bash
+        run: |
+          bash -n scripts/*.sh icap-vm/scripts/*.sh proxy-vm/scripts/*.sh tests/*.sh
+
+      - name: Python compile
+        shell: bash
+        run: |
+          python3 -m compileall -q icap-vm/src tests
+
+      - name: Local simulation
+        shell: bash
+        run: |
+          bash tests/run-all-tests.sh --local-sim

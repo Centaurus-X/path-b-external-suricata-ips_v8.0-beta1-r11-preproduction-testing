@@ -1,0 +1,54 @@
+Path-B v8.0-beta1-r10 local validation
+Generated: 2026-05-16T12:12:39Z
+
+[1] Required files
+PASS file README.md
+PASS file QUICKSTART-v8.0-beta1-r10.md
+PASS file RELEASE_NOTES-v8.0-beta1-r10.md
+PASS file docs/V8_BETA1_R9_SURICATA_AUTHORITATIVE.md
+PASS file docs/CURRENT_ARCHITECTURE_FLOWBUS_EXPLAINED.md
+PASS file icap-vm/src/flowbus_live.py
+PASS file icap-vm/src/flowbus_orchestrator.py
+PASS file icap-vm/src/flowbus_engine_pool.py
+PASS file icap-vm/rules/icap-cleartext.rules
+PASS file tests/simulate-v8-suricata-native.py
+
+[2] No active local ICAP safety-net variables in runtime path
+PASS active path has no LOCAL_* safety-net enforcement variables
+
+[3] Shell syntax
+PASS bash -n
+
+[4] Python compile
+PASS python compile
+
+[5] No Python decorators or lambda usage in project source/tests
+PASS no decorators
+PASS no lambda
+
+[6] Local simulation
+PASS preview_cutoff bytes=33045
+PASS reqmod_no_static_bypass reason=disabled
+PASS response_policy reason=text-scan
+PASS flowbus_large_response packets=758 wire_bytes=1089683
+PASS eve_event_index matched_sid=9100600 buffered=1
+PASS flowbus_packet_model packets=9 payload_bytes=264 wire_bytes=750
+PASS orchestrator_verdicts clean=allow block=block monitor=allow
+RESULT backend=flowbus-sim-clean requests=320 workers=32 elapsed_s=0.0600 throughput_rps=5334.8 p50_ms=0.123 p95_ms=0.203 p99_ms=0.228 max_ms=0.341 blocked=0
+RESULT backend=flowbus-sim-eicar requests=64 workers=8 elapsed_s=0.0126 throughput_rps=5063.1 p50_ms=0.130 p95_ms=0.213 p99_ms=0.221 max_ms=0.285 blocked=64
+PASS v8_flowbus_sim throughput_rps=5334.8 p95_ms=0.203
+PASS suricata-native-sim eicar_url_sid=9100602 eicar_body_sid=9100600 clean=allow
+
+[7] Suricata-native rule presence
+27:# EICAR response detection: native raw payload detection. This is the v5.12
+29:drop tcp any any -> any any (msg:"PROXYLAB-ICAP EICAR string in HTTP response raw payload"; flow:established,to_client; content:"EICAR-STANDARD-ANTIVIRUS-TEST-FILE"; classtype:trojan-activity; metadata:proxylab_policy block, direction response; sid:9100600; rev:10;)
+32:drop http any any -> any any (msg:"PROXYLAB-ICAP EICAR string in normalized HTTP response body"; flow:established,to_client; file_data; content:"EICAR-STANDARD-ANTIVIRUS-TEST-FILE"; classtype:trojan-activity; metadata:proxylab_policy block, direction response; sid:9100601; rev:2;)
+34:# EICAR download URL detection: native raw payload rule. This catches the four
+35:# public EICAR testfile requests before the response body arrives, including
+37:drop tcp any any -> any any (msg:"PROXYLAB-ICAP EICAR testfile URL raw payload"; flow:established,to_server; content:"/eicar"; nocase; classtype:trojan-activity; metadata:proxylab_policy block, direction request; sid:9100602; rev:3;)
+
+[8] Final archive validation
+PASS unzip -t final archive
+PASS unpacked final archive bash syntax
+PASS unpacked final archive python compile
+PASS unpacked final archive local simulation

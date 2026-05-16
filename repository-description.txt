@@ -1,0 +1,1 @@
+Suricata-authoritative ICAP-to-AF_PACKET FlowBus IPS architecture pattern for SSL-Bump cleartext analysis, synthetic endpoint inspection, and deterministic proxy allow/block decisions.

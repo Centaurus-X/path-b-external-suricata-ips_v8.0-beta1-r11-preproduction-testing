@@ -1,0 +1,42 @@
+[Unit]
+Description=Path-B v8.0 Suricata FlowBus AF_PACKET IPS engine
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/suricata-icap/suricata-icap.yaml
+
+[Service]
+Type=simple
+User=suricata
+Group=suricata
+SupplementaryGroups=icap-suricata
+UMask=0007
+RuntimeDirectory=suricata-icap
+RuntimeDirectoryMode=2770
+StateDirectory=suricata-icap
+StateDirectoryMode=0750
+LogsDirectory=suricata-icap
+LogsDirectoryMode=0750
+PIDFile=/run/suricata-icap/suricata-icap.pid
+ExecStartPre=+/bin/mkdir -p /run/suricata-icap /var/log/suricata-icap /var/lib/suricata-icap
+ExecStartPre=+/bin/rm -f /run/suricata-icap/suricata-cmd.socket /run/suricata-icap/suricata-icap.pid
+ExecStartPre=+/bin/chown -R suricata:icap-suricata /run/suricata-icap
+ExecStartPre=+/bin/chown -R suricata:suricata /var/log/suricata-icap /var/lib/suricata-icap
+ExecStart=/usr/bin/suricata -c /etc/suricata-icap/suricata-icap.yaml -l /var/log/suricata-icap --pidfile /run/suricata-icap/suricata-icap.pid --af-packet
+ExecReload=/usr/bin/suricatasc -c reload-rules /run/suricata-icap/suricata-cmd.socket
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStartSec=90
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/run/suricata-icap /var/log/suricata-icap /var/lib/suricata-icap
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_SYS_NICE CAP_IPC_LOCK
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_SYS_NICE CAP_IPC_LOCK
+
+[Install]
+WantedBy=multi-user.target

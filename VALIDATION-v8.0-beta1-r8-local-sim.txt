@@ -1,0 +1,35 @@
+Path-B v8.0-beta1-r8 validation
+
+Local static validation:
+  PASS bash -n scripts/*.sh icap-vm/scripts/*.sh proxy-vm/scripts/*.sh tests/*.sh
+  PASS python3 -m compileall -q icap-vm/src tests
+  PASS no Python decorators in source/tests
+  PASS no .pyc/__pycache__ in final tree
+
+Local simulation:
+  PASS tests/run-all-tests.sh --local-sim
+  PASS local-prefilter direct=http-response
+  PASS local-prefilter stored=http-response
+  PASS local-prefilter deflated=http-body:zip-member
+  PASS local-prefilter nested=http-body:zip-member-depth-1
+  PASS local-prefilter chunked=http-body:zip-member-depth-1
+  PASS local-prefilter zipfile=http-body:zip-member
+  PASS requrl=http-request-url
+  PASS requrl_slash=http-request-url
+  PASS requrl_query=http-request-url
+  PASS flowbus-sim-eicar blocked=64/64
+
+Performance simulation:
+  clean: 320 requests, 32 workers, throughput about 3103.8 rps, p95 about 0.302 ms
+  eicar: 64 requests, 8 workers, throughput about 3262.7 rps, blocked 64/64
+
+Archive validation:
+  PASS zip created
+  PASS unzip -t
+  PASS required files present
+  PASS unpacked bash syntax
+  PASS unpacked Python compile
+  PASS unpacked local simulation
+
+Live limitations:
+  AF_PACKET/systemd/Suricata live validation cannot be executed inside this container. The package now checks live rule failures via EVE stats during verify on the target VM.

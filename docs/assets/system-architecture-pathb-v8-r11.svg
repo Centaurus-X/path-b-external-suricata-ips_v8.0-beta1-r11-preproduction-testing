@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#243b53"/>
+    </marker>
+    <style>
+      .bg { fill: #f7fafc; }
+      .box { fill: #ffffff; stroke: #243b53; stroke-width: 2; rx: 14; }
+      .box2 { fill: #eef7ff; stroke: #2b6cb0; stroke-width: 2; rx: 14; }
+      .box3 { fill: #f0fff4; stroke: #2f855a; stroke-width: 2; rx: 14; }
+      .box4 { fill: #fffaf0; stroke: #b7791f; stroke-width: 2; rx: 14; }
+      .title { font: 700 26px Arial, sans-serif; fill: #102a43; }
+      .h { font: 700 18px Arial, sans-serif; fill: #102a43; }
+      .t { font: 14px Arial, sans-serif; fill: #243b53; }
+      .small { font: 12px Arial, sans-serif; fill: #334e68; }
+      .arrow { stroke: #243b53; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #718096; stroke-width: 2; fill: none; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .red { fill: #fff5f5; stroke: #c53030; stroke-width: 2; rx: 14; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1440" height="920"/>
+  <text class="title" x="48" y="54">Path-B v8.0-beta1-r11 — Suricata FlowBus ICAP IPS Architektur</text>
+
+  <rect class="box" x="48" y="110" width="230" height="140"/>
+  <text class="h" x="72" y="145">Windows Client</text>
+  <text class="t" x="72" y="175">192.168.0.233</text>
+  <text class="t" x="72" y="198">Firefox / curl / PowerShell</text>
+  <text class="small" x="72" y="224">Proxy: 192.168.0.232:3128</text>
+
+  <rect class="box2" x="360" y="92" width="290" height="180"/>
+  <text class="h" x="386" y="130">Squid Proxy VM</text>
+  <text class="t" x="386" y="160">192.168.0.232</text>
+  <text class="t" x="386" y="184">Explicit Proxy: 3128</text>
+  <text class="t" x="386" y="208">HTTPS Intercept: 3129</text>
+  <text class="small" x="386" y="236">SSL-Bump erzeugt HTTP-Klartext</text>
+
+  <rect class="box4" x="760" y="92" width="300" height="180"/>
+  <text class="h" x="786" y="130">ICAP Orchestrator</text>
+  <text class="t" x="786" y="160">192.168.0.236:1345</text>
+  <text class="t" x="786" y="184">REQMOD + RESPMOD</text>
+  <text class="t" x="786" y="208">Backend: flowbus-live</text>
+  <text class="small" x="786" y="236">synchrones allow/block für Squid</text>
+
+  <rect class="box3" x="1120" y="92" width="260" height="180"/>
+  <text class="h" x="1146" y="130">Health / Metrics</text>
+  <text class="t" x="1146" y="160">192.168.0.236:2345</text>
+  <text class="t" x="1146" y="184">/healthz</text>
+  <text class="t" x="1146" y="208">/metrics</text>
+  <text class="small" x="1146" y="236">Prometheus-ähnliche Werte</text>
+
+  <path class="arrow" d="M278 180 H360"/>
+  <path class="arrow" d="M650 180 H760"/>
+  <path class="dash" d="M1060 180 H1120"/>
+
+  <rect class="box" x="210" y="360" width="230" height="120"/>
+  <text class="h" x="234" y="395">pbfb-client</text>
+  <text class="t" x="234" y="425">namespace</text>
+  <text class="small" x="234" y="452">Interface: pbfb_a0</text>
+
+  <rect class="box" x="520" y="360" width="230" height="120"/>
+  <text class="h" x="544" y="395">pbfb_suri_a</text>
+  <text class="t" x="544" y="425">host interface</text>
+  <text class="small" x="544" y="452">FlowBus client side</text>
+
+  <rect class="red" x="840" y="330" width="290" height="180"/>
+  <text class="h" x="866" y="368">Suricata 8 AF_PACKET IPS</text>
+  <text class="t" x="866" y="398">copy-mode: ips</text>
+  <text class="t" x="866" y="422">drop rules enforce IPS</text>
+  <text class="t" x="866" y="446">EVE + fast.log evidence</text>
+  <text class="small" x="866" y="474">Hyperscan-Support geprüft</text>
+
+  <rect class="box" x="1200" y="360" width="230" height="120"/>
+  <text class="h" x="1224" y="395">pbfb_suri_b</text>
+  <text class="t" x="1224" y="425">host interface</text>
+  <text class="small" x="1224" y="452">FlowBus server side</text>
+
+  <rect class="box" x="1040" y="620" width="230" height="120"/>
+  <text class="h" x="1064" y="655">pbfb-server</text>
+  <text class="t" x="1064" y="685">namespace</text>
+  <text class="small" x="1064" y="712">Interface: pbfb_b0</text>
+
+  <path class="arrow" d="M910 272 C800 315 700 338 635 360"/>
+  <text class="small" x="620" y="320">synthetische HTTP/TCP Frames</text>
+  <path class="arrow" d="M440 420 H520"/>
+  <path class="arrow" d="M750 420 H840"/>
+  <path class="arrow" d="M1130 420 H1200"/>
+  <path class="arrow" d="M1315 480 C1290 575 1220 620 1155 620"/>
+
+  <rect class="box4" x="120" y="620" width="330" height="170"/>
+  <text class="h" x="146" y="658">Suricata native rules</text>
+  <text class="small" x="146" y="686">9100600 response EICAR raw payload</text>
+  <text class="small" x="146" y="710">9100602-9100605 direct EICAR URLs</text>
+  <text class="small" x="146" y="734">9100606 browser path /download/308-b</text>
+  <text class="small" x="146" y="758">9100607 response filename fallback</text>
+
+  <rect class="box3" x="520" y="620" width="330" height="170"/>
+  <text class="h" x="546" y="658">Decision model</text>
+  <text class="small" x="546" y="686">Drop/Event inside deadline: block</text>
+  <text class="small" x="546" y="710">No drop event: allow by policy</text>
+  <text class="small" x="546" y="734">No egress alone: telemetry, not block</text>
+  <text class="small" x="546" y="758">ICAP returns 403 or 204/allow</text>
+
+  <path class="dash" d="M840 510 C740 560 680 590 650 620"/>
+  <path class="dash" d="M840 510 C610 580 420 610 300 620"/>
+
+  <text class="small" x="48" y="872">Hinweis: Der reale Browser-Traffic hängt nicht direkt am FlowBus. Der FlowBus ist der synthetische Klartext-Analysepfad zwischen ICAP-Orchestrator und Suricata.</text>
+</svg>

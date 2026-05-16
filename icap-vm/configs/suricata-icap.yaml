@@ -1,0 +1,122 @@
+# Path-B v8.0 — Suricata 8 FlowBus live capture configuration
+# The legacy file-queue analysis path is intentionally absent.
+%YAML 1.1
+---
+
+default-log-dir: /var/log/suricata-icap
+default-rule-path: /etc/suricata-icap/rules
+
+vars:
+  address-groups:
+    HOME_NET: "[10.0.0.0/8,172.16.0.0/12,192.168.0.0/16]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "any"
+  port-groups:
+    HTTP_PORTS: "[80,8080,8000,3128]"
+
+rule-files:
+  - icap-cleartext.rules
+
+classification-file: /etc/suricata/classification.config
+reference-config-file: /etc/suricata/reference.config
+threshold-file: /etc/suricata-icap/threshold.config
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      filemode: 660
+      community-id: yes
+      community-id-seed: 0
+      types:
+        - alert:
+            metadata: yes
+            payload: no
+            packet: no
+            tagged-packets: no
+        - flow:
+            enabled: no
+        - stats:
+            totals: yes
+            threads: no
+            deltas: no
+  - fast:
+      enabled: yes
+      filename: fast.log
+
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: no
+    - file:
+        enabled: yes
+        filename: suricata.log
+        level: notice
+
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          personality: IDS
+          request-body-limit: 2mb
+          response-body-limit: 4mb
+          request-body-inspect-window: 256kb
+          response-body-inspect-window: 1mb
+          response-body-minimal-inspect-size: 1
+          response-body-decompress-layer-limit: 2
+    tls:
+      enabled: no
+
+stream:
+  memcap: 256mb
+  checksum-validation: no
+  inline: yes
+  reassembly:
+    memcap: 256mb
+    depth: 8mb
+
+flow:
+  memcap: 128mb
+  hash-size: 65536
+  prealloc: 10000
+
+defrag:
+  memcap: 32mb
+  hash-size: 65536
+  prealloc: yes
+  timeout: 60
+
+runmode: workers
+threading:
+  set-cpu-affinity: no
+
+# v8-alpha2 default virtual pair. The installer/lab script creates these names.
+# For multi-lane pools, use one suricata.yaml/systemd unit per lane or generate
+# interface-specific copies from this template.
+af-packet:
+  - interface: pbfb_suri_a
+    threads: 1
+    defrag: no
+    cluster-type: cluster_flow
+    cluster-id: 98
+    copy-mode: ips
+    copy-iface: pbfb_suri_b
+    buffer-size: 64535
+    checksum-checks: no
+  - interface: pbfb_suri_b
+    threads: 1
+    defrag: no
+    cluster-type: cluster_flow
+    cluster-id: 97
+    copy-mode: ips
+    copy-iface: pbfb_suri_a
+    buffer-size: 64535
+    checksum-checks: no
+
+unix-command:
+  enabled: yes
+  filename: /run/suricata-icap/suricata-cmd.socket

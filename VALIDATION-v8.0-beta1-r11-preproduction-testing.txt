@@ -1,0 +1,39 @@
+Path-B External Suricata IPS v8.0-beta1-r11-preproduction-testing
+Validation report
+
+Runtime code status:
+  PASS runtime code directories unchanged versus confirmed r11 docs-final package
+  PASS no active local ICAP EICAR/ZIP/URL heuristic enforcement reintroduced
+  PASS Suricata-authoritative FlowBus architecture documented
+
+Static checks:
+  PASS bash -n scripts/*.sh icap-vm/scripts/*.sh proxy-vm/scripts/*.sh tests/*.sh
+  PASS python3 -m compileall -q icap-vm/src tests
+  PASS tests/run-all-tests.sh --local-sim
+  PASS no Python decorators/lambda in active Python/test code
+  PASS SVG XML parse for architecture/workflow assets
+  PASS required GitHub release metadata files present
+  PASS generated Python bytecode removed before packaging
+
+Local simulation result:
+  PASS flowbus-sim-clean: 320 requests, 0 blocked
+  PASS flowbus-sim-eicar: 64 requests, 64 blocked
+  PASS suricata-native-sim: direct_sid=9100605 browser_sid=9100606 body_sid=9100600 filename_sid=9100607 clean=allow
+
+Required GitHub-facing files:
+  README.md
+  DESCRIPTION.md
+  LICENSE.md
+  CONTRIBUTING.md
+  CODE_OF_CONDUCT.md
+  SECURITY.md
+  RELEASE_NOTIFIER.md
+  CHANGELOG.md
+  repository-description.txt
+  docs/assets/system-architecture-pathb-v8-r11-current.svg
+  docs/assets/workflow-install-test-pathb-v8-r11.svg
+  docs/assets/EICAR-TEST-FireFox.png
+  docs/wiki-html/index.html
+  docs/proof-of-concept/POC_CLIENT_TEST_R11.md
+  docs/GITHUB_RELEASE_GUIDE_R11.md
+  docs/GITHUB_COMMIT_POWERSHELL_R11.md
